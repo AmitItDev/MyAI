@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 25 55% 95%;
+    --foreground: 340 60% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 60% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 60% 25%;
+
+    --primary: 340 75% 65%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-glow: 340 85% 75%;
+
+    --secondary: 200 60% 70%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --secondary-glow: 200 70% 80%;
+
+    --muted: 30 40% 90%;
+    --muted-foreground: 340 30% 45%;
+
+    --accent: 280 60% 75%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 30% 85%;
+    --input: 30 40% 92%;
+    --ring: 340 75% 65%;
+
+    --radius: 1.2rem;
+
+    /* 90s Anime-themed gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(340, 75%, 65%), hsl(20, 70%, 75%));
+    --gradient-secondary: linear-gradient(135deg, hsl(200, 60%, 70%), hsl(280, 60%, 75%));
+    --gradient-accent: linear-gradient(135deg, hsl(280, 60%, 75%), hsl(340, 75%, 65%));
+    --gradient-bg: linear-gradient(180deg, hsl(25, 55%, 95%), hsl(340, 40%, 92%));
+    
+    /* Soft 90s anime shadows */
+    --shadow-soft-primary: 0 4px 20px hsl(340 75% 65% / 0.25);
+    --shadow-soft-secondary: 0 4px 20px hsl(200 60% 70% / 0.25);
+    --shadow-soft-accent: 0 4px 20px hsl(280 60% 75% / 0.25);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(180deg, hsl(25, 55%, 95%), hsl(340, 40%, 92%));
+    min-height: 100vh;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: 10px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(var(--primary-glow)), hsl(var(--accent)));
+  }
+}
